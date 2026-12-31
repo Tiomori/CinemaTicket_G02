@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" style="--accent: {{ ACCENT_COLOR }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}سینما تیکت{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block css %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="{% url 'core:home' %}">سینما تیکت</a>
+        <nav>{% block nav %}{% endblock %}</nav>
+    </header>
+
+    <main class="container">
+        {% include "partials/messages.html" %}
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block js %}{% endblock %}
+</body>
+</html>
